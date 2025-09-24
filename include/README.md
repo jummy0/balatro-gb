@@ -12,7 +12,7 @@ They tend to be a little finicky, unfortunately.
 
 `debugfile.inc` provides some macros that can be used to more easily debug your game.
 
-[Its wiki has more information](http://github.com/ISSOtm/debugfile.inc/wiki), especially on what macros there are and how to use them.
+[Its wiki has more information](http://codeberg.org/ISSOtm/debugfile.inc/wiki), especially on what macros there are and how to use them.
 
 ## `hardware.inc`
 

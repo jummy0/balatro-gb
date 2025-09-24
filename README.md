@@ -14,7 +14,7 @@ I suggest starting with `src/`.
 
 ## See also
 
-If you want something more barebones, check out [gb-boilerplate](https://github.com/ISSOtm/gb-boilerplate).
+If you want something more barebones, check out [gb-boilerplate](https://codeberg.org/ISSOtm/gb-boilerplate).
 
 Perhaps [a gbdev style guide](https://gbdev.io/guides/asmstyle) may be of interest to you?
 
@@ -23,10 +23,10 @@ I recommend the [Emulicious](https://emulicious.org) emulator for developing ROM
 
 ### Libraries
 
-- [Variable-width font engine](https://github.com/ISSOtm/gb-vwf#readme)
-- [Structs in RGBDS](https://github.com/ISSOtm/rgbds-structs#readme)
-- [Sound drivers](https://github.com/ISSOtm/fortISSimO/wiki/Drivers-comparison)
+- [Variable-width font engine](https://codeberg.org/ISSOtm/gb-vwf#readme)
+- [Structs in RGBDS](https://codeberg.org/ISSOtm/rgbds-structs#readme)
+- [Sound drivers](https://codeberg.org/ISSOtm/fortISSimO/wiki/Drivers-comparison)
 
 [WSL]: https://learn.microsoft.com/en-us/windows/wsl/install
 [MSYS2]: https://msys2.org
-[the wiki]: https://github.com/ISSOtm/gb-starter-kit/wiki
+[the wiki]: https://codeberg.org/ISSOtm/gb-starter-kit/wiki
