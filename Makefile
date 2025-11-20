@@ -13,9 +13,10 @@ RGBFIX  := ${RGBDS}rgbfix
 RGBGFX  := ${RGBDS}rgbgfx
 
 INCDIRS  := src/ include/
-ASFLAGS  = -p ${PADVALUE} $(addprefix -I,${INCDIRS}) -Wextra
-LDFLAGS  = -p ${PADVALUE} -Wall
-FIXFLAGS = -p ${PADVALUE} -i "${GAMEID}" -k "${LICENSEE}" -l ${OLDLIC} -m ${MBC} -n ${VERSION} -r ${SRAMSIZE} -t ${TITLE} -Wall
+WARNINGS := all extra
+ASFLAGS  = -p ${PADVALUE} $(addprefix -I,${INCDIRS}) $(addprefix -W,${WARNINGS})
+LDFLAGS  = -p ${PADVALUE}
+FIXFLAGS = -p ${PADVALUE} -i "${GAMEID}" -k "${LICENSEE}" -l ${OLDLIC} -m ${MBC} -n ${VERSION} -r ${SRAMSIZE} -t ${TITLE}
 
 ROM = bin/${ROMNAME}.${ROMEXT}
 SRCS := $(call rwildcard,src,*.asm)
@@ -40,7 +41,7 @@ assets/%.1bpp: assets/%.png
 	${RGBGFX} -d 1 -o $@ $<
 assets/%.pb16: src/tools/pb16.py assets/%
 	@mkdir -p "${@D}"
-	$^ $@$
+	$^ $@
 assets/%.pb16.size: assets/%
 	@mkdir -p "${@D}"
 	printf 'def NB_PB16_BLOCKS equ ((%u) + 15) / 16\n' \
