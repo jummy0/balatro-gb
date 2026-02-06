@@ -7,8 +7,6 @@ INCLUDE "hardware.inc/hardware.inc"
 INCLUDE "debugfile.inc/debugfile.inc"
 	require_debugfile_inc_v 1.0
 
-INCLUDE "rgbds-structs/structs.inc"
-
 INCLUDE "sgb.inc"
 
 INCLUDE "charmap.inc"
@@ -26,7 +24,7 @@ ENDM
 ; encodes a static debug print to be hooked by the BGB emulator.
 ; consumes 7+n bytes and 4 cycles.
 ; see: `https://bgb.bircd.org/manual.html#expressions`
-; example usage: `debug_print "pepis"`
+; example usage: `dprint "pepis"`
 MACRO dprint
 	ld d, d
 	jr .skip\@
