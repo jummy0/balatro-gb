@@ -30,7 +30,7 @@ Reset:: ; This is where the VBlank handler jumps to if Start+Select+B+A are all 
 	di ; Disable interrupts while we set up.
 
 	; Kill sound.
-	xor a :: ldh [rNR52], a
+	xor a :: ldh [rAUDENA], a
 
 	; Turn the LCD off, which requires waiting for VBlank.
 .waitVBlank
@@ -54,9 +54,6 @@ Reset:: ; This is where the VBlank handler jumps to if Start+Select+B+A are all 
 	dec b
 	jr nz, .copyOAMDMA
 
-	WARN "Edit to set palettes here"
-	; CGB palettes maybe, DMG ones always
-
 	; You will also need to reset your handlers' variables below.
 	; I recommend reading through, understanding, and customizing this file in its entirety anyway.
 	; This whole file is the "global" game init, so it's strongly tied to your own game.
@@ -71,12 +68,6 @@ Reset:: ; This is where the VBlank handler jumps to if Start+Select+B+A are all 
 	dec a ; ld a, $FF
 	ldh [hHeldKeys], a
 
-	; Load the correct ROM bank for later.
-	; Important to do it before enabling interrupts!
-	assert BANK(Intro) != 0, "`Intro` is in ROM0, please write 1 to the bank registers instead"
-	ld a, BANK(Intro)
-	ld [rROMB0], a
-
 	; Select wanted interrupts here.
 	ld a, IE_VBLANK
 	ldh [rIE], a
@@ -88,10 +79,6 @@ Reset:: ; This is where the VBlank handler jumps to if Start+Select+B+A are all 
 	; xor a
 	ldh [hSCY], a
 	ldh [hSCX], a
-	ld a, LCDC_ENABLE | LCDC_BG_ON
-	ldh [hLCDC], a
-	; And turn the LCD on!
-	ldh [rLCDC], a
 
 	; Clear OAM, so it doesn't display garbage.
 	; This will get committed to hardware OAM after the end of the first
@@ -103,8 +90,36 @@ Reset:: ; This is where the VBlank handler jumps to if Start+Select+B+A are all 
 	ld a, h ; ld a, HIGH(wShadowOAM)
 	ldh [hOAMHigh], a
 
-	; `Intro`'s bank has already been loaded earlier.
-	jp Intro
+	; bg palette
+	ld   a, %11_10_01_00
+	ldh  [hBGP], a
+
+	; clear bg tilemap
+	ld   a, ' '
+	ld   hl, TILEMAP0
+	ld   bc, 32 * 32
+	call Memset
+
+	; Copy the tile data
+	ld   a, [RomBank]
+	push af
+	ld   a, bank(Tiles)
+	ld   [rROMB0], a
+
+	ld   de, Tiles
+	ld   hl, startof(VRAM)
+	ld   bc, Tiles.end - Tiles
+	call Memcpy
+
+	pop  af
+	ld   [rROMB0], a
+	
+	; enable sram
+	ld   a, RAMG_SRAM_ENABLE
+	ld   [rRAMG], a
+
+	; go
+	jp   Intro
 
 SECTION "OAM DMA routine", ROMX
 

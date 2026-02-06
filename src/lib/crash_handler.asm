@@ -22,7 +22,7 @@ Crash:: align 16, $38
 
 
 	newcharmap crash_handler
-def CHARS equs "0123456789ABCDEF-GHIJKLMNOPQR:SUVWXYZabcdefghijklmnopqrTstuvwxyz! "
+def CHARS equs "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-:( "
 FOR CHAR, STRLEN("{CHARS}")
 	charmap STRSLICE("{CHARS}", CHAR, CHAR + 1), CHAR
 ENDR
@@ -298,7 +298,7 @@ INCLUDE "assets/crash_font.1bpp.pb8.size"
 	sub $30
 	cp 10
 	jr c, .digit
-	add a, $13
+	ld a, ' '
 .digit
 	ld [hli], a
 	dec c
@@ -517,26 +517,26 @@ INCBIN "assets/crash_font.1bpp.pb8"
 
 .header
 	;   0123456789ABCDEFGHI  19 chars
-	db "GAME CRASH!! Please"
-	db "send a clear pic of"
-	db "this screen to devs"
+	db "THE GAME CRASHED :("
+	db "PLEASE SEND THIS TO"
+	db " JUMMY0 ON DISCORD "
 
 	assert @ - .header == HEADER_WIDTH * HEADER_HEIGHT
 
 	db " AF:"
-	db "  Model:"
+	db "  MODEL:"
 	db " BC:"
 	db "   DE:"
 	db " HL:"
 .viewStr
-	db "  View:"
+	db "  VIEW:"
 .spStr
 	db " SP:"
 .hwRegsStrs
 	db " LCDC:"
 	db " K1:"
 	db " IE:"
-	db "  Bank:", "R", LOW(RomBank), HIGH(RomBank), "V", LOW(vCrashVBK), HIGH(vCrashVBK), "W", LOW(rSVBK), HIGH(rSVBK), " "
+	db "  BANK:", "R", LOW(RomBank), HIGH(RomBank), "V", LOW(vCrashVBK), HIGH(vCrashVBK), "W", LOW(rSVBK), HIGH(rSVBK), " "
 
 ; This is made to be as small as possible, since the footprint of this should be minimal.
 ; Unfortunately, I don't think I can do better..!
